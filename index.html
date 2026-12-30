@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bakers Bunch — Artisan Bakery &amp; Custom Cakes, Surat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       DESIGN TOKENS — Warm Artisan Patisserie Aesthetic
+       ============================================================ */
+    :root {
+      --bg: #FAF5EE;
+      --surface: #FFFDF9;
+      --surface-warm: #F3EAE0;
+      --surface-deep: #221610;
+      --surface-deep-2: #2F2018;
+      --ink: #221610;
+      --ink-muted: #6E5D52;
+      --ink-soft: #968478;
+      --accent: #B86B32;
+      --accent-dark: #945222;
+      --accent-soft: #EEDAC6;
+      --sage: #3D6146;
+      --sage-soft: #E4EFE6;
+      --wa: #1E8E4E;
+      --wa-hover: #17723E;
+      --line: rgba(34, 22, 16, 0.10);
+      --line-strong: rgba(34, 22, 16, 0.18);
+      --shadow-sm: 0 2px 10px rgba(34, 22, 16, 0.05);
+      --shadow-md: 0 12px 32px rgba(34, 22, 16, 0.09);
+      --shadow-lg: 0 24px 56px rgba(34, 22, 16, 0.16);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-xl: 32px;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; }
+    button, input, select, textarea { font-family: inherit; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Subtle paper grain overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.025;
+      background-image: radial-gradient(var(--ink) 0.6px, transparent 0.6px);
+      background-size: 4px 4px;
+    }
+
+    .container {
+      width: min(1220px, calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    /* ============================================================
+       TOP ANNOUNCEMENT BAR
+       ============================================================ */
+    .announce {
+      background: var(--surface-deep);
+      color: #F6ECE0;
+      font-size: 12px;
+      letter-spacing: 0.02em;
+      padding: 8px 16px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .announce-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #E09C5F;
+      display: inline-block;
+    }
+    .announce strong { color: #F5C392; font-weight: 600; }
+
+    /* ============================================================
+       NAVIGATION
+       ============================================================ */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 245, 238, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      background: var(--surface-deep);
+      color: #F5C392;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+    }
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+    }
+    .brand-sub {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
+      font-weight: 600;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .outlet-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .outlet-pill:hover { border-color: var(--accent); }
+    .outlet-pill select {
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+      padding-right: 4px;
+    }
+
+    .cart-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-deep);
+      color: #FAF5EE;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .cart-btn:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .cart-badge {
+      background: #E09C5F;
+      color: var(--surface-deep);
+      font-size: 11px;
+      font-weight: 700;
+      min-width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      display: inline-grid;
+      place-items: center;
+      padding: 0 5px;
+    }
+
+    /* ============================================================
+       HERO SECTION
+       ============================================================ */
+    .hero {
+      padding: 40px 0 48px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--sage-soft);
+      color: var(--sage);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 4.6vw, 4rem);
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      margin: 0 0 18px;
+      font-weight: 600;
+    }
+    .hero h1 em {
+      color: var(--accent);
+      font-style: italic;
+      font-weight: 500;
+    }
+    .hero-lead {
+      font-size: 16.5px;
+      color: var(--ink-muted);
+      max-width: 500px;
+      margin: 0 0 28px;
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-primary {
+      background: var(--surface-deep);
+      color: #FAF5EE;
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--line-strong);
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent-dark); }
+    .btn-wa {
+      background: var(--wa);
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(30, 142, 78, 0.24);
+    }
+    .btn-wa:hover { background: var(--wa-hover); transform: translateY(-1px); }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+    .stat-item strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 22px;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+    .stat-item span {
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+    .hero-frame {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      aspect-ratio: 4 / 4.4;
+      background: var(--surface-warm);
+      box-shadow: var(--shadow-lg);
+    }
+    .hero-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease;
+    }
+    .hero-frame:hover img { transform: scale(1.03); }
+    .hero-float-top {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      background: rgba(255, 253, 249, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 10px 14px;
+      border-radius: 14px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+    .hero-float-bottom {
+      position: absolute;
+      bottom: 18px;
+      left: 18px;
+      right: 18px;
+      background: rgba(34, 22, 16, 0.9);
+      backdrop-filter: blur(10px);
+      color: #FAF5EE;
+      padding: 14px 18px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .hero-float-bottom small { color: #E8C5A0; display: block; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600; }
+    .hero-float-bottom strong { font-family: var(--font-display); font-size: 16.5px; font-weight: 600; }
+    .pill-mini {
+      background: #E09C5F;
+      color: var(--surface-deep);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* ============================================================
+       OUTLET STRIP
+       ============================================================ */
+    .outlets-strip {
+      padding: 18px 0 42px;
+    }
+    .outlets-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .outlet-card {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+      text-align: left;
+    }
+    .outlet-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+    .outlet-card.active {
+      border-color: var(--accent);
+      background: #FFF9F2;
+      box-shadow: var(--shadow-md);
+    }
+    .outlet-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .outlet-card h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 600;
+    }
+    .status-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--sage-soft);
+      color: var(--sage);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .outlet-card p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    .outlet-meta {
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: var(--accent-dark);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ============================================================
+       SECTION HEADINGS
+       ============================================================ */
+    section { padding: 56px 0; }
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .sec-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .sec-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+      line-height: 1.1;
+      margin: 0;
+      font-weight: 600;
+    }
+    .sec-sub {
+      color: var(--ink-muted);
+      font-size: 14.5px;
+      max-width: 440px;
+      margin: 0;
+    }
+
+    /* ============================================================
+       MENU SECTION
+       ============================================================ */
+    .tabs-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      color: var(--ink-muted);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .tab-btn:hover { border-color: var(--accent); color: var(--ink); }
+    .tab-btn.active {
+      background: var(--surface-deep);
+      color: #FAF5EE;
+      border-color: var(--surface-deep);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .menu-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .menu-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .menu-img-wrap {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: var(--surface-warm);
+      overflow: hidden;
+    }
+    .menu-img-wrap img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .menu-card:hover .menu-img-wrap img { transform: scale(1.04); }
+    .badge-veg {
+      position: absolute;
+      top: 12px; left: 12px;
+      background: rgba(255,253,249,0.94);
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--sage);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: var(--shadow-sm);
+    }
+    .veg-dot {
+      width: 7px; height: 7px; border-radius: 2px;
+      background: var(--sage);
+      display: inline-block;
+    }
+    .badge-best {
+      position: absolute;
+      top: 12px; right: 12px;
+      background: var(--surface-deep);
+      color: #F5C392;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .menu-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .menu-cat {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+    .menu-body h3 {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    .menu-body p {
+      margin: 0 0 16px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      flex: 1;
+    }
+    .menu-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .price {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .price small {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      display: block;
+      line-height: 1.1;
+    }
+    .add-btn {
+      background: var(--surface-warm);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .add-btn:hover { background: var(--surface-deep); color: #FAF5EE; border-color: var(--surface-deep); }
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: var(--surface-deep);
+      color: #FAF5EE;
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .qty-stepper button {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .qty-stepper button:hover { background: var(--accent); }
+    .qty-stepper span { min-width: 26px; text-align: center; font-size: 13px; font-weight: 700; }
+
+    /* ============================================================
+       CUSTOM CAKE STUDIO (SIGNATURE WOW FEATURE)
+       ============================================================ */
+    .studio-wrap {
+      background: var(--surface-deep);
+      color: #FAF5EE;
+      border-radius: var(--radius-xl);
+      padding: clamp(24px, 4vw, 48px);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+    .studio-wrap::after {
+      content: "";
+      position: absolute;
+      width: 420px; height: 420px;
+      right: -120px; top: -120px;
+      background: radial-gradient(circle, rgba(224,156,95,0.22), transparent 68%);
+      pointer-events: none;
+    }
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      position: relative;
+      z-index: 1;
+    }
+    .studio-wrap .sec-kicker { color: #F5C392; }
+    .studio-wrap .sec-title { color: #FAF5EE; margin-bottom: 10px; }
+    .studio-wrap .sec-sub { color: rgba(250,245,238,0.72); margin-bottom: 24px; }
+
+    .config-group { margin-bottom: 20px; }
+    .config-label {
+      display: block;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      color: #E8C5A0;
+      margin-bottom: 9px;
+    }
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: #FAF5EE;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .chip:hover { border-color: #E09C5F; background: rgba(224,156,95,0.12); }
+    .chip.active {
+      background: #E09C5F;
+      color: var(--surface-deep);
+      border-color: #E09C5F;
+    }
+    .studio-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .field label {
+      display: block;
+      font-size: 11.5px;
+      color: rgba(250,245,238,0.75);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+    .field input, .field select {
+      width: 100%;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #FAF5EE;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .field input::placeholder { color: rgba(250,245,238,0.45); }
+    .field input:focus, .field select:focus { border-color: #E09C5F; }
+    .field select option { color: var(--ink); background: #fff; }
+    .field-full { grid-column: 1 / -1; }
+
+    .studio-preview {
+      background: #FFFDF9;
+      color: var(--ink);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+    }
+    .preview-img {
+      aspect-ratio: 4 / 3;
+      position: relative;
+      overflow: hidden;
+      background: var(--surface-warm);
+    }
+    .preview-img img { width: 100%; height: 100%; object-fit: cover; }
+    .preview-badge {
+      position: absolute;
+      bottom: 12px; left: 12px;
+      background: rgba(34,22,16,0.88);
+      color: #F5C392;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .preview-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+    .preview-body h3 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      margin: 0 0 10px;
+    }
+    .spec-list {
+      margin: 0 0 16px;
+      padding: 0;
+      list-style: none;
+      font-size: 13px;
+      border-top: 1px solid var(--line);
+    }
+    .spec-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px dashed var(--line);
+    }
+    .spec-list li span { color: var(--ink-muted); }
+    .spec-list li strong { text-align: right; color: var(--ink); font-weight: 600; }
+    .preview-price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 6px 0 14px;
+    }
+    .preview-price-row small { color: var(--ink-muted); font-size: 12px; }
+    .preview-price {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .preview-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: auto;
+    }
+    .btn-ghost-dark {
+      background: transparent;
+      border: 1px solid var(--line-strong);
+      color: var(--ink-muted);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-ghost-dark:hover { color: var(--ink); border-color: var(--ink); }
+
+    /* ============================================================
+       OWNER VALUE CALCULATOR (COMMISSION SAVINGS)
+       ============================================================ */
+    .roi-card {
+      background: linear-gradient(135deg, #FFFDF9 0%, #F6EDE1 100%);
+      border: 1.5px solid var(--accent-soft);
+      border-radius: var(--radius-xl);
+      padding: clamp(24px, 4vw, 44px);
+      box-shadow: var(--shadow-md);
+    }
+    .roi-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .roi-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .slider-block { margin-bottom: 18px; }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .slider-head strong { color: var(--accent-dark); }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .roi-result {
+      background: var(--surface-deep);
+      color: #FAF5EE;
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      text-align: center;
+    }
+    .roi-result small {
+      color: #E8C5A0;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+    }
+    .roi-big {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 3.6vw, 3.1rem);
+      font-weight: 700;
+      color: #F5C392;
+      margin: 6px 0 4px;
+      line-height: 1.1;
+    }
+    .roi-sub {
+      font-size: 13px;
+      color: rgba(250,245,238,0.75);
+      margin: 0 0 18px;
+    }
+    .roi-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+    }
+    .roi-split strong { display: block; font-size: 18px; color: #fff; }
+    .roi-split span { font-size: 11.5px; color: rgba(250,245,238,0.68); }
+
+    /* ============================================================
+       REVIEWS & TRUST
+       ============================================================ */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .review-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+    .stars { color: #C47A3B; font-size: 14px; letter-spacing: 2px; margin-bottom: 10px; }
+    .review-card p {
+      margin: 0 0 14px;
+      font-size: 13.8px;
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+    .review-author { font-size: 13px; font-weight: 700; color: var(--ink); }
+    .review-author span { display: block; font-size: 11.5px; color: var(--ink-soft); font-weight: 500; }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    footer {
+      background: var(--surface-deep);
+      color: rgba(250,245,238,0.82);
+      padding: 48px 0 92px;
+      margin-top: 40px;
+    }
+    .foot-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    footer h4 {
+      font-family: var(--font-display);
+      font-size: 18px;
+      color: #fff;
+      margin: 0 0 12px;
+    }
+    footer p, footer li { font-size: 13px; color: rgba(250,245,238,0.72); margin: 0 0 6px; }
+    footer ul { list-style: none; padding: 0; margin: 0; }
+    .foot-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 20px;
+      font-size: 12px;
+      color: rgba(250,245,238,0.6);
+    }
+    .creator-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: #F5C392;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       CART DRAWER & MODAL
+       ============================================================ */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(34,22,16,0.52);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .overlay.open { opacity: 1; pointer-events: auto; }
+
+    .drawer {
+      position: fixed;
+      top: 0; right: 0; bottom: 0;
+      width: min(440px, 100%);
+      background: var(--bg);
+      z-index: 210;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: var(--shadow-lg);
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .drawer-head h3 { margin: 0; font-family: var(--font-display); font-size: 21px; }
+    .icon-btn {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      color: var(--ink);
+    }
+    .drawer-body { padding: 18px 22px; overflow-y: auto; flex: 1; }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .cart-item strong { display: block; font-size: 14px; }
+    .cart-item small { color: var(--ink-muted); font-size: 12px; }
+    .drawer-form { margin-top: 18px; display: grid; gap: 10px; }
+    .drawer-form label { font-size: 11.5px; font-weight: 700; color: var(--ink-muted); display: block; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .drawer-form input, .drawer-form select, .drawer-form textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      font-size: 13.5px;
+      color: var(--ink);
+      outline: none;
+    }
+    .mode-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-warm);
+      padding: 4px;
+      border-radius: 999px;
+    }
+    .mode-toggle button {
+      border: none;
+      background: transparent;
+      padding: 8px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+    .mode-toggle button.active {
+      background: var(--surface-deep);
+      color: #FAF5EE;
+    }
+    .drawer-foot {
+      padding: 16px 22px 22px;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+    }
+    .total-row strong { font-family: var(--font-display); font-size: 24px; }
+
+    /* WhatsApp Message Preview Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 250;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .modal.open { pointer-events: auto; opacity: 1; }
+    .modal-box {
+      background: #ECE5DD;
+      width: min(460px, 100%);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .modal-head {
+      background: #075E54;
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-head strong { display: block; font-size: 14.5px; }
+    .modal-head small { font-size: 11.5px; opacity: 0.8; }
+    .wa-bubble {
+      margin: 18px;
+      background: #DCF8C6;
+      color: #1A1A1A;
+      padding: 14px 16px;
+      border-radius: 14px 4px 14px 14px;
+      font-size: 13px;
+      white-space: pre-wrap;
+      line-height: 1.5;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    .modal-actions {
+      padding: 0 18px 18px;
+      display: flex;
+      gap: 10px;
+    }
+    .modal-actions .btn { flex: 1; }
+
+    /* Floating Demo Switcher Bar */
+    .demo-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 150;
+      background: rgba(34,22,16,0.92);
+      backdrop-filter: blur(12px);
+      color: #FAF5EE;
+      padding: 6px 8px 6px 14px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      box-shadow: var(--shadow-lg);
+      max-width: calc(100% - 24px);
+    }
+    .demo-bar button {
+      background: #E09C5F;
+      color: var(--surface-deep);
+      border: none;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 74px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: var(--surface-deep);
+      color: #FAF5EE;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 300;
+      box-shadow: var(--shadow-md);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Hidden state for Pitch Section toggle */
+    body.hide-pitch #owner-pitch { display: none; }
+
+    /* Empty cart */
+    .empty-cart {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--ink-muted);
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .hero-grid, .studio-grid, .roi-grid { grid-template-columns: 1fr; }
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+      .outlets-grid, .reviews-grid, .foot-grid { grid-template-columns: 1fr; }
+      .hero-frame { aspect-ratio: 4 / 3.4; max-width: 560px; margin-inline: auto; }
+    }
+    @media (max-width: 600px) {
+      .container { width: calc(100% - 24px); }
+      .menu-grid { grid-template-columns: 1fr; }
+      .studio-inputs { grid-template-columns: 1fr; }
+      .outlet-pill span.hide-xs { display: none; }
+      .brand-sub { display: none; }
+      .hero { padding-top: 24px; }
+      section { padding: 40px 0; }
+      .demo-bar { font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Announcement -->
+  <div class="announce">
+    <span><span class="announce-dot"></span> Order Direct from <strong>Bakers Bunch</strong> — <strong>0% Extra Platform Fee</strong></span>
+    <span>•</span>
+    <span>100% Eggless Specialist · Fresh Daily in Surat</span>
+  </div>
+
+  <!-- Navigation -->
+  <header class="nav-wrap">
+    <div class="container nav">
+      <a href="#" class="brand">
+        <div class="brand-mark" id="brandInitials">BB</div>
+        <div>
+          <span class="brand-name" id="brandNameNav">Bakers Bunch</span>
+          <span class="brand-sub" id="brandTaglineNav">Surat · Since Artisan Days</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#outlets">Outlets</a>
+        <a href="#menu">Menu</a>
+        <a href="#custom-cake">Custom Cake</a>
+        <a href="#owner-pitch">Savings Calculator</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="outlet-pill" title="Select pickup outlet">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <select id="outletSelect" aria-label="Choose Surat outlet"></select>
+        </div>
+        <button class="cart-btn" id="openCartBtn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span>Order</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9"/></svg>
+          100% Pure Veg &amp; Eggless · Direct WhatsApp Ordering
+        </div>
+        <h1>Freshly Baked for <em>Surat’s</em> Finest Celebrations.</h1>
+        <p class="hero-lead">
+          From warm multigrain loaves &amp; flaky puffs to bespoke celebration cakes — skip delivery-app markups and order directly from your nearest Bakers Bunch outlet in seconds.
+        </p>
+        <div class="hero-cta-row">
+          <a href="#custom-cake" class="btn btn-primary">
+            Design Custom Cake
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#menu" class="btn btn-secondary">Browse Fresh Menu</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <strong>4.2★</strong>
+            <span>Loved across Surat</span>
+          </div>
+          <div class="stat-item">
+            <strong>3 Outlets</strong>
+            <span>Vesu · City Light · Piplod</span>
+          </div>
+          <div class="stat-item">
+            <strong>0% Fee</strong>
+            <span>Direct bakery pricing</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-frame">
+          <img src="assets/hero-cakes.jpg" alt="Belgian Dark Chocolate Truffle Cake by Bakers Bunch" />
+          <div class="hero-float-top">
+            <span style="font-size:18px;">✨</span>
+            <div>
+              <strong style="display:block;font-size:12.5px;">Today’s Bestseller</strong>
+              <span style="color:var(--ink-muted);font-size:11.5px;">Belgian Truffle Cake · ₹690</span>
+            </div>
+          </div>
+          <div class="hero-float-bottom">
+            <div>
+              <small id="heroOutletLabel">Pickup · Vesu (E Space)</small>
+              <strong>Fresh Batch Ready in 25 min</strong>
+            </div>
+            <a href="#menu" class="pill-mini">Order Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Outlet Switcher -->
+  <div class="outlets-strip" id="outlets">
+    <div class="container">
+      <div class="outlets-grid" id="outletsGrid"></div>
+    </div>
+  </div>
+
+  <!-- Signature Menu -->
+  <section id="menu">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Fresh From Our Ovens</div>
+          <h2 class="sec-title">Signature Menu &amp; Daily Bakes</h2>
+        </div>
+        <p class="sec-sub">Direct bakery prices — add items to your bag and place your pickup or local delivery order on WhatsApp in one tap.</p>
+      </div>
+
+      <div class="tabs-row" id="categoryTabs"></div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </div>
+  </section>
+
+  <!-- Interactive Custom Cake Studio -->
+  <section id="custom-cake">
+    <div class="container">
+      <div class="studio-wrap">
+        <div class="studio-grid">
+          <div>
+            <div class="sec-kicker">Bespoke Cake Studio</div>
+            <h2 class="sec-title">Build Your Custom Celebration Cake</h2>
+            <p class="sec-sub">No endless back-and-forth calls. Pick your flavour, weight &amp; finish below — get an instant estimate and confirm straight on WhatsApp.</p>
+
+            <div class="config-group">
+              <span class="config-label">1. Occasion</span>
+              <div class="chip-grid" id="occChips"></div>
+            </div>
+
+            <div class="config-group">
+              <span class="config-label">2. Signature Flavour</span>
+              <div class="chip-grid" id="flavChips"></div>
+            </div>
+
+            <div class="config-group">
+              <span class="config-label">3. Weight (100% Eggless)</span>
+              <div class="chip-grid" id="weightChips"></div>
+            </div>
+
+            <div class="config-group">
+              <span class="config-label">4. Finish &amp; Design Style</span>
+              <div class="chip-grid" id="styleChips"></div>
+            </div>
+
+            <div class="studio-inputs">
+              <div class="field">
+                <label for="cakeDate">Pickup / Delivery Date</label>
+                <input type="date" id="cakeDate" />
+              </div>
+              <div class="field">
+                <label for="cakeSlot">Preferred Time Slot</label>
+                <select id="cakeSlot">
+                  <option value="11:00 AM - 1:00 PM">11:00 AM – 1:00 PM</option>
+                  <option value="2:00 PM - 5:00 PM">2:00 PM – 5:00 PM</option>
+                  <option value="5:00 PM - 8:00 PM" selected>5:00 PM – 8:00 PM</option>
+                  <option value="8:00 PM - 10:00 PM">8:00 PM – 10:00 PM</option>
+                </select>
+              </div>
+              <div class="field field-full">
+                <label for="cakeMessage">Message on Cake (Optional)</label>
+                <input type="text" id="cakeMessage" maxlength="40" placeholder="e.g. Happy Birthday Aarav! 🎉" />
+              </div>
+            </div>
+          </div>
+
+          <div class="studio-preview">
+            <div class="preview-img">
+              <img src="assets/custom-cake.jpg" alt="Minimalist custom celebration cake" />
+              <div class="preview-badge" id="previewStyleTag">Gold Drip Finish · Eggless</div>
+            </div>
+            <div class="preview-body">
+              <h3>Your Custom Cake Summary</h3>
+              <ul class="spec-list">
+                <li><span>Occasion</span><strong id="sumOcc">Birthday</strong></li>
+                <li><span>Flavour</span><strong id="sumFlav">Belgian Dark Chocolate</strong></li>
+                <li><span>Weight</span><strong id="sumWeight">1.0 kg</strong></li>
+                <li><span>Style</span><strong id="sumStyle">Gold Drip</strong></li>
+                <li><span>Outlet</span><strong id="sumOutlet">Vesu (E Space)</strong></li>
+                <li><span>Pickup Slot</span><strong id="sumSlot">5:00 PM – 8:00 PM</strong></li>
+                <li><span>Cake Note</span><strong id="sumMsg">—</strong></li>
+              </ul>
+
+              <div class="preview-price-row">
+                <div>
+                  <small>Estimated Direct Price</small>
+                  <div style="font-size:11px;color:var(--sage);font-weight:700;">Zero aggregator markup</div>
+                </div>
+                <div class="preview-price" id="customPrice">₹1,350</div>
+              </div>
+
+              <div class="preview-actions">
+                <button class="btn btn-wa" id="orderCustomCakeBtn" type="button">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.15-.19-1.18-1.57-1.18-2.99s.75-2.12 1.01-2.41c.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.75 1.24 1.61 2 1.11.99 2.04 1.29 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>
+                  Confirm Custom Cake on WhatsApp
+                </button>
+                <button class="btn-ghost-dark" id="previewCustomMsgBtn" type="button">Preview Exact WhatsApp Order Message</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Owner Pitch: Zero-Commission Calculator -->
+  <section id="owner-pitch">
+    <div class="container">
+      <div class="roi-card">
+        <div class="roi-grid">
+          <div>
+            <span class="roi-badge">For the Bakers Bunch Team · Business Impact</span>
+            <h2 class="sec-title" style="margin-bottom:10px;">See How Much Commission You Save With Direct Orders</h2>
+            <p style="color:var(--ink-muted);font-size:14.5px;margin:0 0 24px;">
+              Shift even a small share of repeat cake, bread &amp; hamper customers from Swiggy/Zomato to your own WhatsApp ordering site — keep 100% of your margin.
+            </p>
+
+            <div class="slider-block">
+              <div class="slider-head">
+                <span>Direct Orders per Day (all 3 outlets)</span>
+                <strong id="roiOrdersVal">15 orders/day</strong>
+              </div>
+              <input type="range" id="roiOrders" min="5" max="80" step="1" value="15" />
+            </div>
+
+            <div class="slider-block">
+              <div class="slider-head">
+                <span>Average Order Value (cakes, breads, snacks)</span>
+                <strong id="roiAovVal">₹450</strong>
+              </div>
+              <input type="range" id="roiAov" min="200" max="1500" step="50" value="450" />
+            </div>
+
+            <div class="slider-block" style="margin-bottom:0;">
+              <div class="slider-head">
+                <span>Delivery App Commission Avoided</span>
+                <strong id="roiCommVal">24%</strong>
+              </div>
+              <input type="range" id="roiComm" min="15" max="30" step="1" value="24" />
+            </div>
+          </div>
+
+          <div class="roi-result">
+            <small>Estimated Monthly Profit Saved</small>
+            <div class="roi-big" id="roiMonthly">₹48,600</div>
+            <p class="roi-sub">That’s <strong id="roiYearly" style="color:#fff;">₹5,83,200/year</strong> kept directly in your business.</p>
+            <div class="roi-split">
+              <div>
+                <strong id="roiRev">₹2,02,500</strong>
+                <span>Monthly Direct Revenue</span>
+              </div>
+              <div>
+                <strong>1–2 Weeks</strong>
+                <span>Website Payback Time</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Love / Reviews -->
+  <section id="reviews">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Surat Customer Love</div>
+          <h2 class="sec-title">Freshness People Come Back For</h2>
+        </div>
+        <p class="sec-sub">Rated 4.2★ across Swiggy Dineout, Zomato &amp; local Surat reviews for daily breads, soft pastries and cafe bites.</p>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>“Their wheat and multigrain breads are genuinely fresh every evening. Our go-to stop in Vesu whenever we host family dinners.”</p>
+          <div class="review-author">Priya Shah <span>Vesu, Surat · Verified Local Guide</span></div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★☆</div>
+          <p>“Chocolate pastries and white-sauce pasta never disappoint. Ordered a last-minute birthday cake from City Light and everyone loved it.”</p>
+          <div class="review-author">Rohan Desai <span>City Light, Surat · Repeat Customer</span></div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>“Value for money puffs, rich brownies and great daily bakery staples. Having direct WhatsApp ordering makes party orders effortless.”</p>
+          <div class="review-author">Neha Patel <span>Piplod, Surat · Birthday Host</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <h4 id="footBrand">Bakers Bunch</h4>
+          <p>Fresh daily breads, 100% eggless custom celebration cakes, puffs, cookies &amp; cafe favorites across Surat.</p>
+          <p style="margin-top:10px;color:#F5C392;font-weight:600;">Direct Orders: +91 98251 07722</p>
+        </div>
+        <div>
+          <h4>Our Surat Outlets</h4>
+          <ul>
+            <li>Vesu · E Space / Aagam Arcade, VIP Road</li>
+            <li>City Light · Navmangalm Complex</li>
+            <li>Piplod · Dumas Road Area</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Opening Hours</h4>
+          <ul>
+            <li>Mon – Sun: 9:00 AM – 10:30 PM</li>
+            <li>Same-day cakes: Order before 4:00 PM</li>
+            <li>Bulk / Corporate Hampers available</li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 Bakers Bunch (Interactive Concept Demo Preview)</span>
+        <span class="creator-pill">Crafted by Vaibhav Bhatt · Web &amp; App Developer, Surat</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="cartDrawer" aria-label="Order Bag">
+    <div class="drawer-head">
+      <h3>Your Order Bag</h3>
+      <button class="icon-btn" id="closeCartBtn" type="button" aria-label="Close bag">&times;</button>
+    </div>
+    <div class="drawer-body" id="cartBody"></div>
+    <div class="drawer-foot" id="cartFoot"></div>
+  </aside>
+
+  <!-- WhatsApp Preview Modal -->
+  <div class="modal" id="waModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <strong>Bakers Bunch · WhatsApp Order</strong>
+          <small id="waTargetNum">+91 98251 07722</small>
+        </div>
+        <button class="icon-btn" id="closeModalBtn" type="button" style="background:rgba(255,255,255,0.18);color:#fff;border:none;">&times;</button>
+      </div>
+      <div class="wa-bubble" id="waPreviewText"></div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="copyWaBtn" type="button">Copy Text</button>
+        <a class="btn btn-wa" id="sendWaLink" href="#" target="_blank" rel="noopener">Open WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Demo View Switcher -->
+  <div class="demo-bar">
+    <span><strong>Demo Mode:</strong> Interactive Concept by Vaibhav Bhatt</span>
+    <button id="togglePitchBtn" type="button">Hide Savings Calc</button>
+  </div>
+
+  <div class="toast" id="toast">Added to bag</div>
+
+  <script>
+    /* ============================================================
+       REUSABLE BRAND CONFIG
+       (Swap this object in 60s for Modi Bakers, Cream N Crust, etc.)
+       ============================================================ */
+    const BRAND_CONFIG = {
+      name: "Bakers Bunch",
+      initials: "BB",
+      tagline: "Surat · Fresh Daily Artisan Bakery",
+      whatsapp: "919825107722", // digits only with country code
+      whatsappDisplay: "+91 98251 07722",
+      outlets: [
+        { id: "vesu", name: "Vesu (E Space)", address: "E Space / Aagam Arcade, VIP Road, Vesu, Surat", hours: "9:00 AM – 10:30 PM", eta: "Ready in 25 min" },
+        { id: "citylight", name: "City Light", address: "Navmangalm Complex, City Light Road, Surat", hours: "9:00 AM – 10:30 PM", eta: "Ready in 20 min" },
+        { id: "piplod", name: "Piplod", address: "Lakeview / Dumas Road, Piplod, Surat", hours: "9:30 AM – 10:30 PM", eta: "Ready in 25 min" },
+      ],
+      menu: [
+        { id: 1, cat: "Cakes & Pastries", name: "Belgian Dark Truffle Cake", unit: "500 g · Eggless", price: 690, best: true, img: "assets/hero-cakes.jpg", desc: "Silky dark couverture ganache layered over moist chocolate sponge." },
+        { id: 2, cat: "Fresh Breads", name: "100% Whole Wheat Loaf", unit: "400 g · Fresh Baked", price: 65, best: true, img: "assets/artisan-breads.jpg", desc: "Soft, preservative-free daily multigrain & wheat bread straight from the oven." },
+        { id: 3, cat: "Fresh Breads", name: "Herb Garlic Bread Boule", unit: "1 Loaf · Pull-Apart", price: 110, best: false, img: "assets/artisan-breads.jpg", desc: "Crisp golden crust infused with roasted garlic butter & Italian herbs." },
+        { id: 4, cat: "Cafe Bites", name: "Creamy Alfredo Pasta", unit: "Serves 1–2", price: 240, best: true, img: "assets/pastries-cafe.jpg", desc: "Rich parmesan white-sauce penne tossed with exotic veggies & oregano." },
+        { id: 5, cat: "Cafe Bites", name: "Signature Cold Coffee & Puff Combo", unit: "1 Coffee + 2 Veg Puffs", price: 185, best: false, img: "assets/pastries-cafe.jpg", desc: "Chilled thick café frappe paired with warm flaky golden bakery puffs." },
+        { id: 6, cat: "Cakes & Pastries", name: "Minimalist Caramel Floral Cake", unit: "1 kg · Custom Ready", price: 1290, best: true, img: "assets/custom-cake.jpg", desc: "Ivory whipped cream finish with warm caramel drip & delicate celebration styling." },
+        { id: 7, cat: "Cakes & Pastries", name: "Rich Chocolate Pastry Box", unit: "Box of 4 Slices", price: 340, best: false, img: "assets/hero-cakes.jpg", desc: "Party-ready assortment of truffle, Dutch fudge & choco-chip pastries." },
+        { id: 8, cat: "Hampers", name: "Festive Artisan Gift Hamper", unit: "Cookies + Loaf + Truffles", price: 799, best: true, img: "assets/artisan-breads.jpg", desc: "Ideal for Diwali, corporate gifting & housewarmings — custom ribbon included." },
+        { id: 9, cat: "Hampers", name: "Evening Tea-Time Family Box", unit: "Breads + Cookies + 4 Puffs", price: 390, best: false, img: "assets/pastries-cafe.jpg", desc: "Everything you need for warm chai evenings with guests at home." },
+      ],
+      occasions: ["Birthday", "Anniversary", "Baby Shower", "Corporate"],
+      flavours: [
+        { name: "Belgian Dark Chocolate", perKg: 1250 },
+        { name: "Biscoff Crunch", perKg: 1450 },
+        { name: "Red Velvet Cream Cheese", perKg: 1300 },
+        { name: "Hazelnut Praline", perKg: 1500 },
+        { name: "Fresh Fruit & Vanilla", perKg: 1100 },
+        { name: "Rasmalai Fusion", perKg: 1350 },
+      ],
+      weights: [
+        { label: "0.5 kg", factor: 0.55 },
+        { label: "1.0 kg", factor: 1 },
+        { label: "1.5 kg", factor: 1.48 },
+        { label: "2.0 kg", factor: 1.92 },
+        { label: "3.0 kg", factor: 2.8 },
+      ],
+      styles: [
+        { name: "Minimalist Cream", add: 0 },
+        { name: "Gold Drip", add: 150 },
+        { name: "Floral Pastel", add: 220 },
+        { name: "Photo / Theme", add: 300 },
+      ],
+    };
+
+    /* ============================================================
+       STATE
+       ============================================================ */
+    const state = {
+      outletId: BRAND_CONFIG.outlets[0].id,
+      category: "All",
+      cart: { 1: 1, 2: 2 }, // pre-seed lightly so demo looks alive right away
+      orderMode: "Pickup",
+      custom: {
+        occasion: "Birthday",
+        flavour: BRAND_CONFIG.flavours[0],
+        weight: BRAND_CONFIG.weights[1],
+        style: BRAND_CONFIG.styles[1],
+      },
+      lastWaText: "",
+    };
+
+    const rupee = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
+    const getOutlet = () => BRAND_CONFIG.outlets.find((o) => o.id === state.outletId);
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove("show"), 1800);
+    }
+
+    /* ============================================================
+       RENDER OUTLETS
+       ============================================================ */
+    function renderOutlets() {
+      const sel = document.getElementById("outletSelect");
+      sel.innerHTML = BRAND_CONFIG.outlets
+        .map((o) => `<option value="${o.id}" ${o.id === state.outletId ? "selected" : ""}>${o.name}</option>`)
+        .join("");
+
+      document.getElementById("outletsGrid").innerHTML = BRAND_CONFIG.outlets
+        .map((o) => `
+          <button type="button" class="outlet-card ${o.id === state.outletId ? "active" : ""}" onclick="selectOutlet('${o.id}')">
+            <div class="outlet-card-head">
+              <h3>${o.name}</h3>
+              <span class="status-tag">Open Now</span>
+            </div>
+            <p>${o.address}</p>
+            <div class="outlet-meta">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              ${o.eta} · ${o.hours}
+            </div>
+          </button>
+        `).join("");
+
+      const active = getOutlet();
+      document.getElementById("heroOutletLabel").textContent = `Pickup · ${active.name}`;
+      document.getElementById("sumOutlet").textContent = active.name;
+    }
+
+    function selectOutlet(id) {
+      state.outletId = id;
+      renderOutlets();
+      renderCart();
+      showToast(`Outlet set to ${getOutlet().name}`);
+    }
+
+    document.getElementById("outletSelect").addEventListener("change", (e) => selectOutlet(e.target.value));
+
+    /* ============================================================
+       RENDER MENU
+       ============================================================ */
+    function renderMenu() {
+      const cats = ["All", ...new Set(BRAND_CONFIG.menu.map((m) => m.cat))];
+      document.getElementById("categoryTabs").innerHTML = cats
+        .map((c) => `<button type="button" class="tab-btn ${c === state.category ? "active" : ""}" onclick="setCategory('${c}')">${c}</button>`)
+        .join("");
+
+      const items = state.category === "All"
+        ? BRAND_CONFIG.menu
+        : BRAND_CONFIG.menu.filter((m) => m.cat === state.category);
+
+      document.getElementById("menuGrid").innerHTML = items.map((item) => {
+        const qty = state.cart[item.id] || 0;
+        return `
+          <article class="menu-card">
+            <div class="menu-img-wrap">
+              <img src="${item.img}" alt="${item.name}" loading="lazy" />
+              <span class="badge-veg"><span class="veg-dot"></span> 100% Veg</span>
+              ${item.best ? `<span class="badge-best">Bestseller</span>` : ""}
+            </div>
+            <div class="menu-body">
+              <div class="menu-cat">${item.cat}</div>
+              <h3>${item.name}</h3>
+              <p>${item.desc}</p>
+              <div class="menu-foot">
+                <div class="price">${rupee(item.price)}<small>${item.unit}</small></div>
+                ${qty === 0
+                  ? `<button type="button" class="add-btn" onclick="updateQty(${item.id}, 1)">+ Add</button>`
+                  : `<div class="qty-stepper">
+                      <button type="button" onclick="updateQty(${item.id}, -1)" aria-label="Decrease">−</button>
+                      <span>${qty}</span>
+                      <button type="button" onclick="updateQty(${item.id}, 1)" aria-label="Increase">+</button>
+                    </div>`
+                }
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function setCategory(cat) {
+      state.category = cat;
+      renderMenu();
+    }
+
+    function updateQty(id, delta) {
+      const next = (state.cart[id] || 0) + delta;
+      if (next <= 0) delete state.cart[id];
+      else state.cart[id] = next;
+      renderMenu();
+      renderCart();
+      if (delta > 0 && next === 1) showToast("Added to your order bag");
+    }
+
+    /* ============================================================
+       CART DRAWER
+       ============================================================ */
+    function renderCart() {
+      const entries = Object.entries(state.cart);
+      const count = entries.reduce((sum, [, q]) => sum + q, 0);
+      document.getElementById("cartCount").textContent = count;
+
+      const body = document.getElementById("cartBody");
+      const foot = document.getElementById("cartFoot");
+
+      if (!entries.length) {
+        body.innerHTML = `<div class="empty-cart"><p style="font-size:28px;margin:0 0 8px;">🥐</p><strong>Your order bag is empty</strong><p style="font-size:13px;">Add fresh breads, pastries, or snacks to order directly on WhatsApp.</p></div>`;
+        foot.innerHTML = `<button class="btn btn-primary" style="width:100%;" onclick="closeCart()">Browse Menu</button>`;
+        return;
+      }
+
+      let total = 0;
+      const itemsHtml = entries.map(([id, qty]) => {
+        const item = BRAND_CONFIG.menu.find((m) => m.id === Number(id));
+        const sub = item.price * qty;
+        total += sub;
+        return `
+          <div class="cart-item">
+            <div>
+              <strong>${item.name}</strong>
+              <small>${rupee(item.price)} × ${qty} = ${rupee(sub)}</small>
+            </div>
+            <div class="qty-stepper">
+              <button type="button" onclick="updateQty(${item.id}, -1)">−</button>
+              <span>${qty}</span>
+              <button type="button" onclick="updateQty(${item.id}, 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const active = getOutlet();
+      body.innerHTML = `
+        <div style="font-size:12px;color:var(--sage);background:var(--sage-soft);padding:8px 12px;border-radius:10px;font-weight:600;margin-bottom:10px;">
+          Selected Outlet: ${active.name} · 0% Commission Direct Order
+        </div>
+        ${itemsHtml}
+        <div class="drawer-form">
+          <div class="mode-toggle">
+            <button type="button" class="${state.orderMode === "Pickup" ? "active" : ""}" onclick="setOrderMode('Pickup')">Store Pickup</button>
+            <button type="button" class="${state.orderMode === "Delivery" ? "active" : ""}" onclick="setOrderMode('Delivery')">Local Delivery</button>
+          </div>
+          <div>
+            <label for="custName">Your Name</label>
+            <input id="custName" type="text" placeholder="e.g. Rohan Shah" value="${window._custName || ""}" oninput="window._custName=this.value" />
+          </div>
+          <div>
+            <label for="custNote">${state.orderMode === "Delivery" ? "Delivery Address / Note" : "Pickup Note (Optional)"}</label>
+            <textarea id="custNote" rows="2" placeholder="${state.orderMode === "Delivery" ? "Flat / Society, Area in Surat" : "e.g. Cut into slices, pack extra napkins"}" oninput="window._custNote=this.value">${window._custNote || ""}</textarea>
+          </div>
+        </div>
+      `;
+
+      foot.innerHTML = `
+        <div class="total-row">
+          <span style="color:var(--ink-muted);font-size:13.5px;font-weight:600;">Direct Total (${count} items)</span>
+          <strong>${rupee(total)}</strong>
+        </div>
+        <button class="btn btn-wa" style="width:100%;" type="button" onclick="openCartWhatsApp(${total})">
+          Send Order on WhatsApp
+        </button>
+      `;
+    }
+
+    function setOrderMode(mode) {
+      state.orderMode = mode;
+      renderCart();
+    }
+
+    function openCart() {
+      document.getElementById("cartDrawer").classList.add("open");
+      document.getElementById("overlay").classList.add("open");
+    }
+    function closeCart() {
+      document.getElementById("cartDrawer").classList.remove("open");
+      document.getElementById("overlay").classList.remove("open");
+    }
+
+    document.getElementById("openCartBtn").addEventListener("click", openCart);
+    document.getElementById("closeCartBtn").addEventListener("click", closeCart);
+    document.getElementById("overlay").addEventListener("click", () => {
+      closeCart();
+      closeModal();
+    });
+
+    function buildCartWaText(total) {
+      const lines = Object.entries(state.cart).map(([id, qty]) => {
+        const item = BRAND_CONFIG.menu.find((m) => m.id === Number(id));
+        return `• ${item.name} × ${qty} — ${rupee(item.price * qty)}`;
+      }).join("\n");
+      const name = (window._custName || "Customer").trim();
+      const note = (window._custNote || "None").trim();
+      return (
+        `Hi ${BRAND_CONFIG.name} (${getOutlet().name})! 🧁\n` +
+        `I'd like to place a *direct ${state.orderMode.toLowerCase()} order*:\n\n` +
+        `${lines}\n\n` +
+        `*Total:* ${rupee(total)}\n` +
+        `*Name:* ${name}\n` +
+        `*Note/Address:* ${note}\n\n` +
+        `Please confirm availability. Thank you!`
+      );
+    }
+
+    function openCartWhatsApp(total) {
+      closeCart();
+      openWaModal(buildCartWaText(total));
+    }
+
+    /* ============================================================
+       CUSTOM CAKE STUDIO
+       ============================================================ */
+    function renderCustomStudio() {
+      document.getElementById("occChips").innerHTML = BRAND_CONFIG.occasions
+        .map((o) => `<button type="button" class="chip ${o === state.custom.occasion ? "active" : ""}" onclick="setCustom('occasion','${o}')">${o}</button>`)
+        .join("");
+      document.getElementById("flavChips").innerHTML = BRAND_CONFIG.flavours
+        .map((f, i) => `<button type="button" class="chip ${f.name === state.custom.flavour.name ? "active" : ""}" onclick="setCustomIdx('flavour',${i})">${f.name}</button>`)
+        .join("");
+      document.getElementById("weightChips").innerHTML = BRAND_CONFIG.weights
+        .map((w, i) => `<button type="button" class="chip ${w.label === state.custom.weight.label ? "active" : ""}" onclick="setCustomIdx('weight',${i})">${w.label}</button>`)
+        .join("");
+      document.getElementById("styleChips").innerHTML = BRAND_CONFIG.styles
+        .map((s, i) => `<button type="button" class="chip ${s.name === state.custom.style.name ? "active" : ""}" onclick="setCustomIdx('style',${i})">${s.name}${s.add ? ` (+₹${s.add})` : ""}</button>`)
+        .join("");
+
+      const price = Math.round((state.custom.flavour.perKg * state.custom.weight.factor + state.custom.style.add) / 10) * 10;
+      state.custom.price = price;
+
+      document.getElementById("sumOcc").textContent = state.custom.occasion;
+      document.getElementById("sumFlav").textContent = state.custom.flavour.name;
+      document.getElementById("sumWeight").textContent = state.custom.weight.label;
+      document.getElementById("sumStyle").textContent = state.custom.style.name;
+      document.getElementById("previewStyleTag").textContent = `${state.custom.style.name} · 100% Eggless`;
+      document.getElementById("sumSlot").textContent = document.getElementById("cakeSlot").value;
+      const msg = document.getElementById("cakeMessage").value.trim();
+      document.getElementById("sumMsg").textContent = msg || "—";
+      document.getElementById("customPrice").textContent = rupee(price);
+    }
+
+    function setCustom(key, val) {
+      state.custom[key] = val;
+      renderCustomStudio();
+    }
+    function setCustomIdx(key, idx) {
+      const map = { flavour: "flavours", weight: "weights", style: "styles" };
+      state.custom[key] = BRAND_CONFIG[map[key]][idx];
+      renderCustomStudio();
+    }
+
+    document.getElementById("cakeSlot").addEventListener("change", renderCustomStudio);
+    document.getElementById("cakeMessage").addEventListener("input", renderCustomStudio);
+
+    // Default date = tomorrow
+    const tomorrow = new Date(Date.now() + 86400000);
+    document.getElementById("cakeDate").value = tomorrow.toISOString().split("T")[0];
+
+    function buildCustomCakeWaText() {
+      const date = document.getElementById("cakeDate").value || "To be decided";
+      const slot = document.getElementById("cakeSlot").value;
+      const msg = document.getElementById("cakeMessage").value.trim() || "No text on cake";
+      return (
+        `Hi ${BRAND_CONFIG.name} (${getOutlet().name})! 🎂\n` +
+        `I'd like to book a *Custom 100% Eggless Cake*:\n\n` +
+        `• *Occasion:* ${state.custom.occasion}\n` +
+        `• *Flavour:* ${state.custom.flavour.name}\n` +
+        `• *Weight:* ${state.custom.weight.label}\n` +
+        `• *Finish Style:* ${state.custom.style.name}\n` +
+        `• *Pickup Date:* ${date}\n` +
+        `• *Time Slot:* ${slot}\n` +
+        `• *Cake Message:* "${msg}"\n` +
+        `• *Est. Price:* ${rupee(state.custom.price)}\n\n` +
+        `Please share final confirmation & payment link. Thanks!`
+      );
+    }
+
+    document.getElementById("orderCustomCakeBtn").addEventListener("click", () => {
+      openWaModal(buildCustomCakeWaText());
+    });
+    document.getElementById("previewCustomMsgBtn").addEventListener("click", () => {
+      openWaModal(buildCustomCakeWaText());
+    });
+
+    /* ============================================================
+       WHATSAPP PREVIEW MODAL
+       ============================================================ */
+    function openWaModal(text) {
+      state.lastWaText = text;
+      document.getElementById("waTargetNum").textContent = BRAND_CONFIG.whatsappDisplay;
+      document.getElementById("waPreviewText").textContent = text;
+      document.getElementById("sendWaLink").href = `https://wa.me/${BRAND_CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
+      document.getElementById("waModal").classList.add("open");
+      document.getElementById("overlay").classList.add("open");
+    }
+    function closeModal() {
+      document.getElementById("waModal").classList.remove("open");
+      if (!document.getElementById("cartDrawer").classList.contains("open")) {
+        document.getElementById("overlay").classList.remove("open");
+      }
+    }
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    document.getElementById("copyWaBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText(state.lastWaText).then(() => showToast("WhatsApp message copied!"));
+    });
+
+    /* ============================================================
+       OWNER SAVINGS CALCULATOR
+       ============================================================ */
+    function updateRoi() {
+      const orders = Number(document.getElementById("roiOrders").value);
+      const aov = Number(document.getElementById("roiAov").value);
+      const comm = Number(document.getElementById("roiComm").value);
+      const monthlyRev = orders * aov * 30;
+      const monthlySaved = monthlyRev * (comm / 100);
+      document.getElementById("roiOrdersVal").textContent = `${orders} orders/day`;
+      document.getElementById("roiAovVal").textContent = rupee(aov);
+      document.getElementById("roiCommVal").textContent = `${comm}%`;
+      document.getElementById("roiMonthly").textContent = rupee(monthlySaved);
+      document.getElementById("roiYearly").textContent = `${rupee(monthlySaved * 12)}/year`;
+      document.getElementById("roiRev").textContent = rupee(monthlyRev);
+    }
+    ["roiOrders", "roiAov", "roiComm"].forEach((id) => document.getElementById(id).addEventListener("input", updateRoi));
+
+    /* ============================================================
+       DEMO MODE PITCH TOGGLE
+       ============================================================ */
+    const toggleBtn = document.getElementById("togglePitchBtn");
+    toggleBtn.addEventListener("click", () => {
+      const hidden = document.body.classList.toggle("hide-pitch");
+      toggleBtn.textContent = hidden ? "Show Savings Calc" : "Hide Savings Calc";
+      showToast(hidden ? "Pure Customer View enabled" : "Owner Savings Calculator shown");
+    });
+
+    /* Init */
+    renderOutlets();
+    renderMenu();
+    renderCart();
+    renderCustomStudio();
+    updateRoi();
+  </script>
+</body>
+</html>
