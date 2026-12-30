@@ -1188,6 +1188,16 @@
       color: var(--ink-muted);
     }
 
+    .mobile-outlet-bar { display: none; border-top: 1px solid var(--line); padding: 7px 0; background: rgba(250,245,238,0.96); }
+    .mobile-outlet-pill {
+      display: flex; align-items: center; gap: 7px;
+      width: 100%; background: var(--surface); border: 1px solid var(--line-strong);
+      border-radius: 999px; padding: 6px 12px; font-size: 12.5px; color: var(--ink);
+    }
+    .mobile-outlet-pill svg { flex-shrink: 0; color: var(--accent); }
+    .mo-prefix { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); flex-shrink: 0; }
+    .mobile-outlet-pill select { flex: 1; min-width: 0; border: none; background: transparent; color: var(--ink); font-size: 12.5px; font-weight: 700; outline: none; }
+
     /* ============================================================
        RESPONSIVE — Tablet & All Mobile Sizes (320px–960px)
        ============================================================ */
@@ -1206,14 +1216,12 @@
       .nav { gap: 8px; padding: 10px 0; }
       .brand { gap: 8px; min-width: 0; }
       .brand-mark { width: 34px; height: 34px; font-size: 15px; border-radius: 10px; flex-shrink: 0; }
-      .brand-name { font-size: 16.5px; white-space: nowrap; }
+      .brand-name { font-size: 18px; white-space: nowrap; }
       .brand-sub { display: none; }
+      .desktop-only { display: none !important; }
+      .mobile-outlet-bar { display: block; }
       .nav-actions { gap: 6px; flex-shrink: 0; }
-      .outlet-pill { padding: 6px 8px; max-width: 132px; gap: 4px; }
-      .outlet-pill svg { flex-shrink: 0; }
-      .outlet-pill select { font-size: 11.5px; max-width: 98px; text-overflow: ellipsis; padding-right: 0; }
-      .cart-btn { padding: 8px 11px; font-size: 12px; gap: 5px; }
-      .cart-btn > span:not(.cart-badge) { display: none; }
+      .cart-btn { padding: 8px 13px; font-size: 12.5px; gap: 6px; flex-shrink: 0; }
       .hero { padding: 20px 0 28px; }
       .eyebrow { font-size: 10.5px; padding: 5px 10px; margin-bottom: 12px; }
       .hero h1 { font-size: clamp(1.95rem, 8.2vw, 2.5rem); margin-bottom: 12px; }
@@ -1258,9 +1266,8 @@
       .modal-actions { flex-direction: column; }
     }
     @media (max-width: 390px) {
-      .brand-name { font-size: 15px; }
-      .outlet-pill { max-width: 112px; }
-      .outlet-pill select { max-width: 78px; font-size: 11px; }
+      .brand-name { font-size: 17px; }
+      .cart-btn > span:not(.cart-badge) { display: none; }
       .hero-stats { gap: 10px; }
       .stat-item strong { font-size: 16px; }
       .hero-float-top { display: none; }
@@ -1295,7 +1302,7 @@
       </nav>
 
       <div class="nav-actions">
-        <div class="outlet-pill" title="Select pickup outlet">
+        <div class="outlet-pill desktop-only" title="Select pickup outlet">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           <select id="outletSelect" aria-label="Choose Surat outlet"></select>
         </div>
@@ -1304,6 +1311,15 @@
           <span>Order</span>
           <span class="cart-badge" id="cartCount">0</span>
         </button>
+      </div>
+    </div>
+    <div class="mobile-outlet-bar">
+      <div class="container">
+        <label class="mobile-outlet-pill" for="outletSelectMobile">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span class="mo-prefix">Pickup:</span>
+          <select id="outletSelectMobile" aria-label="Choose Surat outlet on mobile"></select>
+        </label>
       </div>
     </div>
   </header>
@@ -1719,9 +1735,12 @@
        ============================================================ */
     function renderOutlets() {
       const sel = document.getElementById("outletSelect");
-      sel.innerHTML = BRAND_CONFIG.outlets
+      const opts = BRAND_CONFIG.outlets
         .map((o) => `<option value="${o.id}" ${o.id === state.outletId ? "selected" : ""}>${o.name}</option>`)
         .join("");
+      sel.innerHTML = opts;
+      const mSel = document.getElementById("outletSelectMobile");
+      if (mSel) mSel.innerHTML = opts;
 
       document.getElementById("outletsGrid").innerHTML = BRAND_CONFIG.outlets
         .map((o) => `
@@ -1751,6 +1770,7 @@
     }
 
     document.getElementById("outletSelect").addEventListener("change", (e) => selectOutlet(e.target.value));
+    document.getElementById("outletSelectMobile").addEventListener("change", (e) => selectOutlet(e.target.value));
 
     /* ============================================================
        RENDER MENU
