@@ -932,7 +932,7 @@
     footer {
       background: var(--surface-deep);
       color: rgba(250,245,238,0.82);
-      padding: 48px 0 92px;
+      padding: 48px 0 40px;
       margin-top: 40px;
     }
     .foot-grid {
@@ -1298,7 +1298,7 @@
         <a href="#outlets">Outlets</a>
         <a href="#menu">Menu</a>
         <a href="#custom-cake">Custom Cake</a>
-        <a href="#owner-pitch">Savings Calculator</a>
+        <a href="#reviews">Reviews</a>
       </nav>
 
       <div class="nav-actions">
@@ -1494,63 +1494,6 @@
     </div>
   </section>
 
-  <!-- Owner Pitch: Zero-Commission Calculator -->
-  <section id="owner-pitch">
-    <div class="container">
-      <div class="roi-card">
-        <div class="roi-grid">
-          <div>
-            <span class="roi-badge">For the Bakers Bunch Team · Business Impact</span>
-            <h2 class="sec-title" style="margin-bottom:10px;">See How Much Commission You Save With Direct Orders</h2>
-            <p style="color:var(--ink-muted);font-size:14.5px;margin:0 0 24px;">
-              Shift even a small share of repeat cake, bread &amp; hamper customers from Swiggy/Zomato to your own WhatsApp ordering site — keep 100% of your margin.
-            </p>
-
-            <div class="slider-block">
-              <div class="slider-head">
-                <span>Direct Orders per Day (all 3 outlets)</span>
-                <strong id="roiOrdersVal">15 orders/day</strong>
-              </div>
-              <input type="range" id="roiOrders" min="5" max="80" step="1" value="15" />
-            </div>
-
-            <div class="slider-block">
-              <div class="slider-head">
-                <span>Average Order Value (cakes, breads, snacks)</span>
-                <strong id="roiAovVal">₹450</strong>
-              </div>
-              <input type="range" id="roiAov" min="200" max="1500" step="50" value="450" />
-            </div>
-
-            <div class="slider-block" style="margin-bottom:0;">
-              <div class="slider-head">
-                <span>Delivery App Commission Avoided</span>
-                <strong id="roiCommVal">24%</strong>
-              </div>
-              <input type="range" id="roiComm" min="15" max="30" step="1" value="24" />
-            </div>
-          </div>
-
-          <div class="roi-result">
-            <small>Estimated Monthly Profit Saved</small>
-            <div class="roi-big" id="roiMonthly">₹48,600</div>
-            <p class="roi-sub">That’s <strong id="roiYearly" style="color:#fff;">₹5,83,200/year</strong> kept directly in your business.</p>
-            <div class="roi-split">
-              <div>
-                <strong id="roiRev">₹2,02,500</strong>
-                <span>Monthly Direct Revenue</span>
-              </div>
-              <div>
-                <strong>1–2 Weeks</strong>
-                <span>Website Payback Time</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- Customer Love / Reviews -->
   <section id="reviews">
     <div class="container">
@@ -1641,12 +1584,6 @@
         <a class="btn btn-wa" id="sendWaLink" href="#" target="_blank" rel="noopener">Open WhatsApp</a>
       </div>
     </div>
-  </div>
-
-  <!-- Subtle Demo View Switcher -->
-  <div class="demo-bar">
-    <span><strong>Demo Mode:</strong> Interactive Concept by Vaibhav Bhatt</span>
-    <button id="togglePitchBtn" type="button">Hide Savings Calc</button>
   </div>
 
   <div class="toast" id="toast">Added to bag</div>
@@ -2039,40 +1976,11 @@
       navigator.clipboard.writeText(state.lastWaText).then(() => showToast("WhatsApp message copied!"));
     });
 
-    /* ============================================================
-       OWNER SAVINGS CALCULATOR
-       ============================================================ */
-    function updateRoi() {
-      const orders = Number(document.getElementById("roiOrders").value);
-      const aov = Number(document.getElementById("roiAov").value);
-      const comm = Number(document.getElementById("roiComm").value);
-      const monthlyRev = orders * aov * 30;
-      const monthlySaved = monthlyRev * (comm / 100);
-      document.getElementById("roiOrdersVal").textContent = `${orders} orders/day`;
-      document.getElementById("roiAovVal").textContent = rupee(aov);
-      document.getElementById("roiCommVal").textContent = `${comm}%`;
-      document.getElementById("roiMonthly").textContent = rupee(monthlySaved);
-      document.getElementById("roiYearly").textContent = `${rupee(monthlySaved * 12)}/year`;
-      document.getElementById("roiRev").textContent = rupee(monthlyRev);
-    }
-    ["roiOrders", "roiAov", "roiComm"].forEach((id) => document.getElementById(id).addEventListener("input", updateRoi));
-
-    /* ============================================================
-       DEMO MODE PITCH TOGGLE
-       ============================================================ */
-    const toggleBtn = document.getElementById("togglePitchBtn");
-    toggleBtn.addEventListener("click", () => {
-      const hidden = document.body.classList.toggle("hide-pitch");
-      toggleBtn.textContent = hidden ? "Show Savings Calc" : "Hide Savings Calc";
-      showToast(hidden ? "Pure Customer View enabled" : "Owner Savings Calculator shown");
-    });
-
     /* Init */
     renderOutlets();
     renderMenu();
     renderCart();
     renderCustomStudio();
-    updateRoi();
   </script>
 </body>
 </html>
